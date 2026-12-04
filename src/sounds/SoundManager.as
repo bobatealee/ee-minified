@@ -17,10 +17,7 @@ package sounds
 		[Embed(source="/../media/sounds/unlike.mp3")] private static var Unlike:Class;
 		[Embed(source="/../media/sounds/favorite.mp3")] private static var Favorite:Class;
 		[Embed(source="/../media/sounds/unfavorite.mp3")] private static var Unfavorite:Class;
-		[Embed(source="/../media/sounds/halloween/magic.mp3")] private static var Magic:Class; // keeping halloween magic
-		[Embed(source="/../media/sounds/dontpanic.mp3")] private static var DontPanic:Class;
-		[Embed(source="/../media/sounds/click.mp3")] private static var Click:Class;
-		[Embed(source="/../media/sounds/gong.mp3")] private static var Gong:Class;
+		[Embed(source="/../media/sounds/magic.mp3")] private static var Magic:Class;
 		private static var miscSounds:Object = {};
 		
 		// Piano
@@ -208,9 +205,6 @@ package sounds
 			miscSounds[SoundId.FAVORITE] = new Favorite();
 			miscSounds[SoundId.UNFAVORITE] = new Unfavorite();
 			miscSounds[SoundId.MAGIC] = new Magic();
-			miscSounds[SoundId.DONTPANIC] = new DontPanic();
-			miscSounds[SoundId.CLICK] = new Click();
-			miscSounds[SoundId.GONG] = new Gong();
 			
 			pianoSounds.push(
 				/*new piano000 as Sound, // TODO A

@@ -10,7 +10,6 @@
 	import flash.display.Sprite;
 	import flash.system.Capabilities;
 	import ui.campaigns.CampaignPage;
-	import ui.campaigns.CampaignTrialDone;
 	import utilities.AsyncTasks;
 	
 	import blitter.Bl;
@@ -72,7 +71,6 @@
 	import ui.InfoDisplay;
 	import ui.LoadingScreen;
 	import ui.Prompt;
-	import ui.campaigns.CampaignComplete;
 
 	import ui2.ui2minusbtn;
 	import ui2.ui2plusbtn;
@@ -101,9 +99,6 @@
 
 		private var eiw:ExternalInterfaceWrapper;
 
-		private var cc:CampaignComplete;
-		private var ctd:CampaignTrialDone;
-		
 		private var infoBox:InfoDisplay;
 		private var infoBox1:InfoBox;
 		private var infoBoxBG:BlackBG;
@@ -167,7 +162,7 @@
 			ee_menu.hideBuiltInItems();
 			ee_menu.builtInItems.zoom = true;
 			
-			var version:ContextMenuItem = new ContextMenuItem("Everybody Edits Offline");
+			var version:ContextMenuItem = new ContextMenuItem("Everybody Edits Minified");
 			
 			version.enabled = false;
 			
@@ -423,14 +418,7 @@
 			
 			var firstDailyLogin:Boolean = false;
 		}
-		
-		public function resetCampaignProgress():void 
-		{
-			if (campaigns) {
-				campaigns.resetProgress();
-			}
-		}
-		
+
 		public static function getProperties(obj:*):String  {
             var p:*;
             var res:String = '';
@@ -473,7 +461,6 @@
 			var self:EverybodyEdits = this;
 				
 			//we need these:
-			//Bl.data.isCampaignRoom = isCampaignRoom;
 			//Bl.data.owner = owner;
 			//Global.currentLevelname = levelname;
 			//Global.worldOwner = levelowner;
@@ -512,60 +499,10 @@
 			//and this will be difficult too:
 			// things we need: self?, m, canEdit=false, roomId, description, minimapEnabled, trialsMode
 			Global.currentLevelname = worldName;
-			var canEdit:Boolean = !Bl.data.isCampaignRoom &&
-				(Global.cookie.data.username == Global.worldInfo.owner || Global.worldIndex > 0 && Bl.data.canEdit)
+			var canEdit:Boolean = (Global.cookie.data.username == Global.worldInfo.owner || Global.worldIndex > 0 && Bl.data.canEdit)
 			ui2instance = new UI2(self, canEdit, "PWTest", worldName, owner, Global.worldInfo.desc, minimap, trialsMode);
 			ui2instance.y = 500;
-			
-			if (Bl.data.isCampaignRoom) {
-				var campId:int = Global.currentCampId;
-				var tierId:int = Global.currentTierId;
-				var progress:Object = Global.cookie.data.campaignProgress[campId][tierId];
-				ui2instance.joinCampaign(joindata.camp, joindata.diff, joindata.tier, joindata.maxTier, joindata.completed, progress.hascrownsilver);
-				if (trialsMode) {
-					ui2instance.joinTimeTrial(Global.currentTierInfo.times.concat(), progress.time, progress.rank)
-				} else {
-					var player:Player = Global.playerInstance;
-					if (progress.x != null) {
-						player.x = progress.x;
-						player.y = progress.y;
-						(state as PlayState).x = -player.x+Bl.width/2;
-						(state as PlayState).y = -player.y+Bl.height/2;
-						player.speedX = progress.speedX;
-						player.speedY = progress.speedY;
-						player.jumpCount = progress.jumpCount;
-						
-						player.worldSpawn = progress.worldSpawn;
-						
-						player.deaths = progress.deaths;
-						player.checkpoint_x = progress.checkpoint_x;
-						player.checkpoint_y = progress.checkpoint_y;
-						if (progress.isDead) player.killPlayer();
-						
-						if(progress.gx) {
-							Global.playState.restoreCoins(progress.gx, progress.gy, false);
-						}
-						if(progress.bx) {
-							Global.playState.restoreCoins(progress.bx, progress.by, true);
-						}
-						
-						for (var i:String in progress.switches) {
-							Global.playerInstance.switches[parseInt(i)] = true;
-						}
-						player.hascrownsilver = progress.hascrownsilver;
-						player.hascrown = progress.hascrown;
-						
-						player.setEffect(Config.effectJump, progress.jumpBoost != 0, progress.jumpBoost);
-						player.setEffect(Config.effectRun, progress.speedBoost != 0, progress.speedBoost);
-						player.setEffect(Config.effectFly, progress.hasLevitation);
-						player.setEffect(Config.effectLowGravity, progress.low_gravity);
-						player.setEffect(Config.effectProtection, progress.isInvulnerable);
-						player.setEffect(Config.effectMultijump, progress.maxJumps != 1, progress.maxJumps);
-						player.setEffect(Config.effectGravity, progress.flipGravity != 0, progress.flipGravity);
-					}
-				}
-			}
-			
+
 			overlayContainer.addChild(ui2instance); //oops
 			
 			Global.worldNames[Global.worldIndex] = Global.currentLevelname;
@@ -581,43 +518,7 @@
 			TweenMax.to(m,0,{alpha:0});
 			TweenMax.to(m,0.2,{alpha:1});
 		}
-		
-		public function showCampaignComplete(lc:CampaignComplete):void {
-			if (overlayContainer.getChildByName("CampaignCompleteScreen")) return;
-			cc = lc;
-			showOnTop(cc);
-		}
-		
-		public function hideCampaignComplete() : void{
-			if (!cc) return;
-			TweenMax.to(cc, 0.5, {
-				alpha:0,
-				"onComplete":function():void {
-					if (cc.parent) overlayContainer.removeChild(cc);
-					cc = null;
-				}
-			});
-			stage.focus = stage;
-		}
-		
-		public function showCampaignTrialDone(ctd:CampaignTrialDone):void {
-			if (overlayContainer.getChildByName("CampaignTrialDoneScreen")) return;
-			this.ctd = ctd;
-			showOnTop(ctd);
-		}
-		
-		public function hideCampaignTrialDone():void {
-			if (!ctd) return;
-			TweenMax.to(ctd, 0.5, {
-				alpha:0,
-				"onComplete":function():void {
-					if (ctd.parent) overlayContainer.removeChild(ctd);
-					ctd = null;
-				}
-			});
-			stage.focus = stage;
-		}
-		
+
 		public function toggleUI():void {
 			Global.showUI = !Global.showUI;
 			Global.base.ui2instance.toggleVisible(Global.showUI);

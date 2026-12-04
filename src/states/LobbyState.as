@@ -43,7 +43,6 @@ package states {
 	
 	import ui.SettingsPage;
 	import ui.ConfirmPrompt;
-	import ui.campaigns.CampaignItem;
 	import ui.campaigns.CampaignPage;
 	import ui.lobby.Background;
 	
@@ -134,7 +133,7 @@ package states {
 			container.addChild(world_image_overlay);
 			
 			var t:BlText = new BlText(30, 510, 0xD85C1A);
-			t.text = "Everybody Edits Offline";
+			t.text = "Everybody Edits Minified";
 			var bmt:Bitmap = new Bitmap(t.clone());
 			bmt.x = 10;
 			bmt.y = 6;
@@ -148,7 +147,7 @@ package states {
 			//bmn.x = 450;
 			//bmn.y = 14;
 			bmn.y = 42 + 30 + 1 -29;
-			bmn.x = 185;
+			bmn.x = 10; //185
 			nameHolder.addChild(bmn);
 			
 			
@@ -177,6 +176,7 @@ package states {
 			
 			nameInput.x = bmn.x + 85;
 			nameInput.y = bmn.y;
+			nameInput.height = 15;
 			nameHolder.addChild(nameInput);
 			
 			
@@ -211,37 +211,26 @@ package states {
 			
 			var rc:Label = new Label("Reset Cookies", 11, "left", 0xff5050, false, "system");
 			var rcBtn:SimpleButton = new SimpleButton(rc, rc, rc, rc);
-			rcBtn.y = 42 + 30 + 1 -29;
+			rcBtn.y = 10; //42 + 30 + 1 -29;
 			rcBtn.x = 640 - rcBtn.width - 4;
 			rcBtn.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void {
 				
-				var confirmReset1:ConfirmPrompt = new ConfirmPrompt("Are you sure you want to reset your cookies?\nAll of your campaign and time trial progress will be lost!", true, "Reset");
+				var confirmReset1:ConfirmPrompt = new ConfirmPrompt("Are you sure you want to reset your cookies?\nDoing so will erase all of your preferences.", true, "Reset");
 				
 				Global.base.showOnTop(confirmReset1);
 				
 				confirmReset1.btn_yes.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void {
 					confirmReset1.close();
-					var confirmReset2:ConfirmPrompt = new ConfirmPrompt("Additionally, your name, smiley, aura, and customised settings will all be reset to default.", true, "Reset");
+					var confirmReset2:ConfirmPrompt = new ConfirmPrompt("Are you ABSOLUTELY sure?\nYour name, smiley, aura, and customised settings will all be reset to default.", true, "Reset");
 					
 					Global.base.showOnTop(confirmReset2);
 					
 					confirmReset2.btn_yes.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void {
+						Global.cookie.clear();
+						nameInputBl.text = "player";
+						Global.cookie.data.username = nameInput.text;
 						confirmReset2.close();
-						var confirmReset3:ConfirmPrompt = new ConfirmPrompt("Are you 100% sure you want to reset campaigns and settings?", true, "Reset!");
-						
-						Global.base.showOnTop(confirmReset3);
-						
-						confirmReset3.btn_yes.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void {
-							Global.cookie.clear();
-							nameInputBl.text = "player";
-							Global.cookie.data.username = nameInput.text;
-							Global.base.resetCampaignProgress();
-							confirmReset3.close();
-							Global.base.showInfo2("Successfully Reset!", "All of your progress is gone, and settings are reset to default.");
-						});
-						confirmReset3.btn_no.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void {
-							confirmReset3.close();
-						});
+						Global.base.showInfo2("Successfully Reset!", "All of your and settings have been reset to default.");
 					});
 					confirmReset2.btn_no.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void {
 						confirmReset2.close();
@@ -318,7 +307,7 @@ package states {
 						bm_subtext_holder.removeChild(bm_subtext);				
 					}
 					bm_subtext = new Bitmap(subtext.clone());
-					bm_subtext.y = 42 + 30 + 1 -29;
+					bm_subtext.y = 42 + 30 + 1 -29 + 20;
 					bm_subtext.x = 10;
 					bm_subtext_holder.addChild(bm_subtext);
 					TweenMax.to(bm_subtext_holder, 0.3, { alpha:1 });
@@ -437,9 +426,8 @@ package states {
 						campaigns.x = 13;
 						campaigns.y = 95 -29;
 						pageCampaigns.addChild(campaigns);
-					}
-					if (campaigns) {
-						campaigns.refreshSubtext();
+						// NOCAMPAIGN: this needs to be set for things to work
+						setSubtextArray([""]);
 					}
 					break;
 				case LobbyStatePage.SETTINGS:

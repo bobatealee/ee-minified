@@ -20,7 +20,7 @@ package {
 				keybinds.push(ba[i]);
 		}
 		
-		public var particles:Boolean = false;
+		public var particles:Boolean = true;
 		public var greenOnMinimap:Boolean = true;
 		public var minimapAlpha:Number = 1;
 		public var wordFilter:Boolean = true;

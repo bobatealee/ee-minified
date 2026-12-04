@@ -53,15 +53,12 @@ package
 		private static var levitationAnimationBitmapData:BitmapData = new LevitationEffect().bitmapData;
 		[Embed(source = "/../media/effect_icons.png")] protected static var EffectIcons:Class;
 		private static var effectIconsBitmapData:BitmapData = new EffectIcons().bitmapData;
-		[Embed(source="/../media/animations/sparkles.png")] protected static var SparkleAura:Class;
-		private static var sparkleAura:BitmapData = new SparkleAura().bitmapData;
 		
 		private static var goldmemberaura:BitmapData = AnimationManager.animGoldMemberAura;
 		
 		private static var fireAnimation:BlSprite = new BlSprite(fireAura, 0, 0, 26, 26, 6);
 		private static var levitationAnimation:BlSprite = new BlSprite(levitationAnimationBitmapData, 0, 0, 26, 26, 32);
 		private static var effectIcons:BlSprite = new BlSprite(effectIconsBitmapData, 0, 0, 16, 16, effectIconsBitmapData.width/16);
-		private static var sparkleAnimation:BlSprite = new BlSprite(sparkleAura, 0, 0, 64, 64, 7);
 		
 		private var _id:int;
 		private var _connectedUserId:String;
@@ -1462,12 +1459,6 @@ package
 				
 			if (isInGodMode) {
 				ItemManager.getAuraByIdAndColor(aura, auraColor).drawTo(target, x + ox - 24, y + oy - 24, auraAnimOffset);
-				/*if(aura == 6) {
-					sparkleAnimation.draw(target, x + ox - 24, y + oy - 24); 
-					sparkleAnimation.frame++;
-					if (sparkleAnimation.frame >= sparkleAnimation.totalFrames) sparkleAnimation.frame = 0;
-				}*/
-				
 			} else if (isInModMode) {
 				var mx:int = modoffset;
 				modrect.x = mx * 64;

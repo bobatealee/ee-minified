@@ -3,10 +3,6 @@ package  {
 	import blitter.BlText;
 	import flash.utils.getTimer;
 	import sample.ui.components.Label;
-	import ui.campaigns.CampaignTrialDone;
-	import ui.campaigns.CampaignWorld;
-	import ui.campaigns.ClockTime;
-	import ui.campaigns.TimesInfo;
 	
 	import com.greensock.*;
 	import com.greensock.easing.*;
@@ -47,8 +43,6 @@ package  {
 	import ui.brickoverlays.*;
 	import ui.brickselector.BrickPackage;
 	import ui.brickselector.BrickSelector;
-	import ui.campaigns.CampaignComplete;
-	import ui.campaigns.CampaignInfo;
 	import ui.chat.TabTextField;
 	import ui.ingame.EffectDisplay;
 	import ui.ingame.sam.*;
@@ -77,8 +71,6 @@ package  {
 		private var godmode:ui2godmodebtn = new ui2godmodebtn();
 		private var toggleminimap:ui2toggleminimapbtn = new ui2toggleminimapbtn();
 		private var share:ui2sharebtn = new ui2sharebtn();
-		private var campaignInfo:CampaignInfo = new CampaignInfo();
-		private var timesInfo:TimesInfo = new TimesInfo();
 		private var bmd:BitmapData
 		private var bmd2:BitmapData
 		private var smiliesbmd:BitmapData
@@ -318,12 +310,7 @@ package  {
 				function():void { sendChat("/edit"); },
 				function():void { sendChat("/god"); },
 				function():void { sendChat("/summon"); },
-				function():void {
-					if (Bl.data.isCampaignRoom) {
-						quickSayPrompt("Are you sure you want to reset?\nYour campaign progress will be lost!", "Reset", "/reset");
-					}
-					else sendChat("/reset");
-				},
+				function():void { sendChat("/reset"); },
 				function():void {
 					quickSayPrompt("Are you sure you want to reload the level?\nUnsaved changes will be lost!", "Load", "/loadlevel");
 				},
@@ -495,61 +482,7 @@ package  {
 			//connection.addMessageHandler("roomDescription", function(m:Message):void{
 				//that.description = m.getString(0);
 			//})
-			
-			
-			
-			//connection.addMessageHandler("joinCampaign", function(m:Message, campaignName:String, status:int):void {
-				//trace("Status: " + status);
-				//if (Global.player_is_guest)
-					//campaignInfo.displayGuestInfo(campaignName);
-				//else if (status == -1)
-					//campaignInfo.displayLockedInfo(campaignName);
-				//else if (status == 2)
-					//campaignInfo.displayBetaOnlyInfo(campaignName);
-				//else if (status == 3)
-					//campaignInfo.displayLockedCampaignInfo(campaignName);
-				//else
-				//{
-					//var i:int = 2;
-					//
-					//campaignInfo.displayInfo(campaignName, m.getInt(i++), m.getInt(i++), m.getInt(i++), status == 1);
-					//
-					//if (status == 1)
-					//{
-						//if (m.getBoolean(i++))
-						//{
-							//trialsAvailable = true;
-							//
-							//var time:int = m.getInt(i++);
-							//var rank:int = m.getInt(i++);
-							//
-							//var times:Array = new Array();
-							//
-							//times.push(m.getInt(i++));
-							//times.push(m.getInt(i++));
-							//times.push(m.getInt(i++));
-							//if (rank >= 3) times.push(m.getInt(i++));
-							//if (rank >= 5) times.push(m.getInt(i++));
-							//
-							//timesInfo.displayTimes(times, time, rank);
-							//goodTicks = time < 0 ? int.MAX_VALUE : time;
-							//configureInterface();
-						//}
-					//}
-				//}
-			//});
-			
-			//connection.addMessageHandler("stoprun", function(m:Message, disable:Boolean = false):void {
-				//validRun = false;
-				//if (disable) trialsAvailable = false;
-				//if (trialsMode) {
-					//Global.base.SystemSay("You left time trials mode.", "* System");
-					//trialsMode = false;
-					//configureInterface();
-				//}
-			//});
-			
-			
+
 			//connection.addMessageHandler("completedLevel", function(m:Message):void {
 				//if (Global.base.overlayContainer.getChildByName("LevelCompleteScreen")) return;
 				//
@@ -576,8 +509,6 @@ package  {
 					//timesInfo.displayTimes(times, bestTime, bestRank);
 					//goodTicks = bestTime < 0 ? int.MAX_VALUE : bestTime;
 					//configureInterface();
-					//
-					//Global.base.showCampaignTrialDone(new CampaignTrialDone(newRank, newTime, lastRank, lastTime, bestRank < times.length ? times[bestRank] : -1));
 				//}
 				//else Global.base.showOnTop(new LevelComplete());
 			//});
@@ -610,7 +541,7 @@ package  {
 		}
 		
 		public function goToLobby(e:MouseEvent = null, keepWorldArrays:Boolean = false):void{
-			if(((base.state as PlayState).unsavedChanges || Global.unsavedWorlds && !keepWorldArrays) && !Bl.data.isCampaignRoom) {
+			if((base.state as PlayState).unsavedChanges || Global.unsavedWorlds && !keepWorldArrays) {
 				var confirmLobby:ConfirmPrompt = new ConfirmPrompt("Are you sure you want to leave?\nYou have unsaved changes in the world!", true, "Leave");
 				
 				Global.base.showOnTop(confirmLobby);
@@ -625,51 +556,6 @@ package  {
 					confirmLobby.close();
 				});
 			} else {
-				var campId:int = Global.currentCampId;
-				var tierId:int = Global.currentTierId;
-				if(Bl.data.isCampaignRoom && !trialsMode) {
-					var progress:Object = Global.cookie.data.campaignProgress[campId][tierId];
-					var player:Player = Global.playerInstance;
-					//physics
-					progress.x = player.x;
-					progress.y = player.y;
-					progress.speedX = player.speedX;
-					progress.speedY = player.speedY;
-					progress.jumpCount = player.jumpCount;
-					
-					//idk where to put this one
-					//i hate world portals
-					progress.worldSpawn = player.worldSpawn;
-					
-					//death
-					progress.deaths = player.deaths;
-					progress.checkpoint_x = player.checkpoint_x;
-					progress.checkpoint_y = player.checkpoint_y;
-					progress.isDead = player.isDead;
-					
-					//collectibles
-					progress.gx = player.gx; //gold coins
-					progress.gy = player.gy;
-					progress.bx = player.bx; //blue coins
-					progress.by = player.by;
-					progress.switches = player.switches;
-					progress.hascrown = player.hascrown;
-					progress.hascrownsilver = player.hascrownsilver;
-					
-					//effects
-					progress.jumpBoost = player.jumpBoost;
-					progress.speedBoost = player.speedBoost;
-					progress.hasLevitation = player.hasLevitation;
-					progress.low_gravity = player.low_gravity;
-					if (player.cursed || player.zombie || player.poison || player.onFire) progress.isDead = true;
-					progress.isInvulnerable = player.isInvulnerable;
-					progress.maxJumps = player.maxJumps;
-					progress.flipGravity = player.flipGravity
-				}
-				//hopefully no longer necessary - joining a world with custom world data now clones that data
-				//if (Bl.data.isCampaignRoom) {
-					//Global.base.campaigns.currentCampaign.campaignWorlds[tierId].worldData.deflate();
-				//}
 				if (!Global.noSave) Global.cookie.flush();
 				toggleMore(false);
 				toggleMinimap(false);
@@ -678,80 +564,11 @@ package  {
 			}
 		}
 		
-		public function joinCampaign(campName:String, diff:int, tier:int, maxTier:int, completed:Boolean, silvercrown:Boolean):void {
-			campaignInfo.displayInfo(campName, diff, tier, maxTier, completed)
-			if (silvercrown && !trialsMode) {
-				var confirmRerun:ConfirmPrompt = new ConfirmPrompt("You have already beaten this campaign tier. Do you want to replay from the beginning?", true, "Reset");
-				
-				Global.base.showOnTop(confirmRerun);
-				
-				confirmRerun.btn_yes.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void {
-					sendChat("/reset");
-					confirmRerun.close();
-				});
-				confirmRerun.btn_no.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void {
-					confirmRerun.close();
-				});
-			}
-		}
-		public function joinTimeTrial(times:Array, time:int, rank:int):void {
-			trialsAvailable = true;
-			
-			if (rank < 5) times.pop();
-			if (rank < 3) times.pop();
-			
-			timesInfo.displayTimes(times, time, rank);
-			goodTicks = time < 0 ? int.MAX_VALUE : time;
-			configureInterface();
-		}
+
 		
 		public function completeLevel():void {
 			if (Global.base.overlayContainer.getChildByName("LevelCompleteScreen")) return;
-			
-			if (Global.currentCampId >= 0) {
-				var progress:Object = Global.cookie.data.campaignProgress[Global.currentCampId][Global.currentTierId];
-				progress.completed = 1;
-				campaignInfo.updateStatus(true);
-				base.campaigns.currentCampaign.campaignWorlds[Global.currentTierId].complete = true;
-				if (trialsMode) {
-					var lastTime:int = progress.time;
-					var lastRank:int = progress.rank;
-					
-					var ticks:int = (base.state as PlayState).player.ticks;
-					var newTime:int = ticks;
-					var newRank:int = 0;
-					
-					var fullTimes:Array = Global.currentTierInfo.times;
-					for (var i:int = 0; i < fullTimes.length; i++) {
-						if (ticks <= fullTimes[i]) newRank++;
-						else break;
-					}
-					
-					var bestTime:int = lastTime == -1 ? newTime : newTime < lastTime ? newTime : lastTime;
-					var bestRank:int = newRank > lastRank ? newRank : lastRank;
-					progress.time = bestTime;
-					progress.rank = bestRank;
-					base.campaigns.currentCampaign.campaignWorlds[Global.currentTierId].updateTargetTimes(bestRank, bestTime);
-					
-					var worstRank:int = 6;
-					for each(var world:CampaignWorld in base.campaigns.currentCampaign.campaignWorlds)
-						if (world.rank < worstRank) worstRank = world.rank;
-					base.campaigns.currentCampaign.newRank = worstRank;
-					
-					var times:Array = Global.currentTierInfo.times.concat();
-					if (bestRank < 5) times.pop();
-					if (bestRank < 3) times.pop();
-					
-					timesInfo.displayTimes(times, bestTime, bestRank);
-					goodTicks = bestTime < 0 ? int.MAX_VALUE : bestTime;
-					configureInterface();
-					
-					Global.base.showCampaignTrialDone(new CampaignTrialDone(newRank, newTime, lastRank, lastTime, bestRank < times.length ? times[bestRank] : -1));
-					return;
-				} else {
-					Global.base.showCampaignComplete(new CampaignComplete(campaignInfo.campaignName, campaignInfo.tier, campaignInfo.maxTier/*, [], (showBadge) ? badgeImageName : worldImageName*/));
-				}
-			} else Global.base.showOnTop(new LevelComplete());
+			Global.base.showOnTop(new LevelComplete());
 		}
 		
 		public function setEffectIcon(effectId:int, active:Boolean, timeLeft:Number, duration:Number):void {
@@ -1263,8 +1080,6 @@ package  {
 				settingsMenu.remove();
 				removeChild(settingsMenu);
 			}
-			if (campaignInfo.parent) removeChild(campaignInfo);
-			if (timesInfo.parent) removeChild(timesInfo);
 			if (toggleminimap.parent) removeChild(toggleminimap);
 			
 			if (worldNameLabel && worldNameLabel.parent) {
@@ -1292,7 +1107,7 @@ package  {
 											add(chatbtn);
 											add(favoriteBricks);
 			} else {
-				if (Bl.data.canToggleGodMode && !Bl.data.isCampaignRoom)
+				if (Bl.data.canToggleGodMode)
 					add(godmode);
 					
 				add(smileyButton);
@@ -1300,57 +1115,21 @@ package  {
 					add(auraButton);
 					
 				add(chatbtn);
-				
-				//if (!Bl.data.isCampaignRoom)
-					//add(enterkey);
 			}
 			
 			settingsMenu = new SettingsMenu("Options", this);
 			add(settingsMenu);
-			
-			if (Bl.data.isCampaignRoom && !Bl.data.canEdit) {
-				if (trialsMode) {
-					add(timesInfo);
-					timeLabel = new Label("",11,"left",16777215,false,"system");
-					add(timeLabel);
-					timeLabel.x += 10;
-					usedXLeft += 10;
-					timeLabel.y += 6;
-				}
-				else add(campaignInfo);
-			}
-			
+
 			settingsMenu.redraw();
-			
-			if (!Bl.data.isCampaignRoom && !Bl.data.canEdit) {
-				//gay
-				worldNameLabel = new Label(worldName, 20, "left", 16777215, false, "visitor");
-				add(worldNameLabel);
-				worldNameLabel.x += 3;
-				worldNameLabel.y += 0;
-				
-				worldOwnerLabel = new Label("By " + worldOwner, 12, "left", 11184810, false, "visitor");
-				add(worldOwnerLabel);
-				worldOwnerLabel.x -= worldNameLabel.width -4;
-				worldOwnerLabel.y += 15;
-				
-				usedXLeft -= (worldOwnerLabel.width > worldNameLabel.width ? worldNameLabel.width : worldOwnerLabel.width) - 4;
-			}
-			
+
 			if (minimapEnabled)
 				add(toggleminimap, true);
-			
-			//if (!Bl.data.isCampaignRoom) add(download, true);
-			
+
 			addChild(above);
 		}
 		
 		public function enterFrame():void {
-			if (trialsMode && timeLabel) {
-				var ticks:int = (base.state as PlayState).player.ticks;
-				timeLabel.text = "Time: " + ClockTime.format(ticks);
-				timeLabel.textColor = ticks == 0 ? 0xFFFFFF : ticks <= goodTicks ? 0x40FF40 : 0xff4040;
-			}
+			// NOCAMPAIGN: stubbed out
 		}
 		
 		private function add(e:InteractiveObject, rightSide:Boolean = false) : void
@@ -1458,34 +1237,8 @@ package  {
 				"/help\n/hide\n/inspect\n/kill\n/loadlevel\n/map\n/reset\n/resetall\n/resetswitches",
 				"/resize\n/respawn\n/save\n/show\n/setteam\n/summon\n/teleport\n/title\n/worlds")
 			}
-			
-			//else if (cmdName == "/uwu") {
-				//if (cmd.length == 1) {
-					//ps.player.say("uwu!" + ExternalInterface.available);
-				//} else {
-					//try{
-						//var uwu:Array = cmd.slice(1).join(" ").split(",");
-						//ps.player.say(uwu.join());
-						//ps.player.say(String(ExternalInterface.call.apply(null,uwu)));
-					//}catch (e:Error){ps.player.say(e.name + e.message)};
-				//}
-			//}
-			
-			//else if (cmdName == "/uwu1") {
-				//base.campaigns.createWorld();
-			//}
-			//else if (cmdName == "/uwu2") {
-				//base.campaigns.uploadWorld();
-			//}
-			//else if (cmdName == "/uwu3") {
-				//base.campaigns.joinWorld(parseInt(cmd[1]));
-			//}
-			//else if (cmdName == "/uwu4") {
-				//trace(Global.worlds.length, Global.worldNames);
-			//}
-			
+
 			else if (cmdName == "/worlds" || cmdName == "/world") {
-				if (cheatPrompt(true)) return;
 				if (cmd.length < 2) {
 					base.showWorldManager();
 					return;
@@ -1494,7 +1247,6 @@ package  {
 			}
 			
 			else if (cmdName == "/summon" || cmdName == "/spawn") {
-				if (cheatPrompt(true)) return;
 				var amount:int = parseInt(cmd[1]);
 				var xx:Number = -1;
 				var yy:Number = -1;
@@ -1530,7 +1282,6 @@ package  {
 				Global.base.showInfo2("System Message", "Inspect tool active: " + Global.getPlacer.toString().toUpperCase());
 			}
 			else if ((cmdName == "/hide" || cmdName == "/show")) {
-				if (cheatPrompt()) return;
 				var show:Boolean = cmdName.toString().toLowerCase() == "/show";
 				ps.world.setShowAllSecrets(show);
 				if (!ps.world.showAllSecrets)
@@ -1538,7 +1289,6 @@ package  {
 				Global.base.showInfo2("System Message", "Secrets are now " + (show ? "visible" : "hidden") + "!");
 			}
 			else if (cmdName == "/teleport" || cmdName == "/tp") {
-				if (cheatPrompt()) return;
 				teleport(cmd);
 			}
 			else if (cmdName == "/getpos" || cmdName == "/getposition") {
@@ -1575,7 +1325,6 @@ package  {
 				//}
 			}
 			else if (cmdName == "/edit") {
-				if (cheatPrompt(true)) return;
 				if(!Bl.data.canEdit) {
 					Global.playState.player.canEdit = true;
 					Global.playState.player.canToggleGodMode = true;
@@ -1599,7 +1348,6 @@ package  {
 				}
 			}
 			else if (cmdName == "/god") {
-				if (cheatPrompt()) return;
 				if (Bl.data.canEdit) {
 					Global.base.showInfo2("System Message", "Cannot use this command with edit.");
 					return;
@@ -1622,7 +1370,6 @@ package  {
 				}
 			}
 			else if (cmdName == "/fly" || cmdName == "/forcefly") {
-				if (cheatPrompt()) return;
 				var isInGod:Boolean = Global.playState.player.isInGodMode;
 				Global.playState.player.isInGodMode = !isInGod;
 				Global.playState.getWorld().setShowAllSecrets(Bl.data.canEdit && !isInGod);
@@ -1632,7 +1379,6 @@ package  {
 				base.showInfo2("System Message", !isInGod ? "Activated godmode." : "Deactivated godmode.");
 			}
 			else if (cmdName == "/crown") {
-				if (cheatPrompt()) return;
 				if (!Global.playState.player.hascrown) {
 					Global.playState.player.hascrown = true;
 					Global.playState.checkCrown(true);
@@ -1644,7 +1390,6 @@ package  {
 				}
 			}
 			else if (cmdName == "/loadlevel") {
-				if (cheatPrompt(true)) return;
 				Global.playState.world.spawnPoints = new Array();
 				Global.playState.world.nextSpawnPos = new Array();
 				Global.playState.gravityMultiplier = Global.worldInfo.gravity;
@@ -1691,16 +1436,13 @@ package  {
 				Global.playState.resetFakePlayers();
 			} 
 			else if (cmdName == "/respawn") {
-				if (cheatPrompt()) return;
 				if(!Global.playState.player.isFlying)
 					Global.playState.player.respawn();
 			}
 			else if (cmdName == "/kill") {
-				if (cheatPrompt()) return;
 				Global.playState.player.killPlayer();
 			}
 			else if (cmdName == "/clear") {
-				if (cheatPrompt(true)) return;
 				Global.playState.world.spawnPoints = new Array();
 				Global.playState.world.nextSpawnPos = new Array();
 				Global.playState.getWorld().removeAllLabels();
@@ -1735,11 +1477,9 @@ package  {
 				Global.playState.removeFakePlayers();
 			}
 			else if (cmdName == "/cleareffects" || cmdName == "/ce") {
-				if (cheatPrompt()) return;
 				Global.playState.player.resetEffects(true);
 			}
 			else if (cmdName == "/setteam" || cmdName == "/team") {
-				if (cheatPrompt()) return;
 				if (cmd.length < 2) {
 					Global.base.showInfo2("System Message", "Please specify which team.");
 					return;
@@ -1785,11 +1525,9 @@ package  {
 				}
 			}
 			else if (cmdName == "/resetswitches") {
-				if (cheatPrompt()) return;
 				Global.playState.player.switches = {};
 			}
 			else if (cmdName == "/map") {
-				if (cheatPrompt()) return;
 				if (Bl.data.canEdit) {
 					Global.base.showInfo2("System Message", "Cannot use this command with edit.");
 					return;
@@ -1806,11 +1544,9 @@ package  {
 				Global.base.ui2instance.configureInterface();
 			}
 			else if (cmdName == "/save") {
-				if (cheatPrompt()) return;
 				DownloadLevel.SaveLevel();
 			}
 			else if (cmdName == "/gravity") {
-				if (cheatPrompt(true)) return;
 				if (cmd.length < 2) {
 					base.showInfo2("System Message", "Please specify a valid gravity multiplier (0.1 - 3).");
 					return;
@@ -1830,8 +1566,6 @@ package  {
 				Global.playState.player.worldGravityMultiplier = grav;
             }
 			else if (cmdName == "/resize") {
-				if (cheatPrompt(true)) return;
-				
 				var concat:Array = cmd[1].split("x", 2);
 				if (concat.length == 2) {
 					cmd[1] = concat[0];
@@ -1870,7 +1604,6 @@ package  {
 				Global.playState.unsavedChanges = true;
 			}
 			else if (cmdName == "/bgcolor" || cmdName == "/bgcolour" || cmdName == "/backgroundcolor" || cmdName == "/backgroundcolour") {
-				if (cheatPrompt(true)) return;
 				if (cmd.length < 2) {
 					base.showInfo2("System Message", "Please specify a valid background colour (hexadecimal (#000000-#ffffff)).");
 					return;
@@ -1901,7 +1634,6 @@ package  {
 				Global.playState.minimap.reset(Global.playState.world);
 			}
 			else if (cmdName == "/name" || cmdName == "/rename" || cmdName == "/title") {
-				if (cheatPrompt(true)) return;
 				if (cmd.length < 2) {
 					base.showInfo2("System Message", "Please enter a level name.");
 					return;
@@ -1919,7 +1651,6 @@ package  {
 				base.showInfo2("System Message", "Renamed the world: `" + title + "`.");
 			}
 			else if (cmdName == "/effect") {
-				if (cheatPrompt()) return;
 				if (cmd.length < 2) {
 					base.showInfo2("System Message", "Please enter an effect name/id.");
 					return;
@@ -2089,16 +1820,7 @@ package  {
 				base.showInfo2("System Message", "The command `" + cmdName + "` does not exist.");
 			}
 		}
-		
-		private function cheatPrompt(neverAllow:Boolean = false):Boolean {
-			if (Bl.data.isCampaignRoom && neverAllow || !Global.playerInstance.canCheat && !neverAllow) {
-				base.showInfo2("System Message", "Cheating is disabled in campaigns."
-				+ (!neverAllow && !trialsMode ? "\nThis cheat will become available upon completion." : ""));
-				return true;
-			}
-			return false;
-		}
-		
+
 		private function teleport(cmd:Array):void
 		{
 			if (cmd.length < 3)
@@ -2232,7 +1954,6 @@ package  {
 			if (KeyBinding.chat.isJustReleased()) toggleChat(true);
 			
 			if (KeyBinding.modmode.isJustPressed()) {
-				if (cheatPrompt()) return;
 				var player:Player = (base.state as PlayState).player;
 				if (player.isInGodMode) {
 					player.isInGodMode = false;
@@ -2248,7 +1969,6 @@ package  {
 				player.resetDeath();
 			}
 			if (KeyBinding.modmodeRow.isJustPressed()) {
-				if (cheatPrompt()) return;
 				var p:Player = (base.state as PlayState).player;
 				
 				p.modmodeRow++;

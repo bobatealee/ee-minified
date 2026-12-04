@@ -636,15 +636,6 @@
 				stopSpectating();
 			}
 			
-			if (Global.base.ui2instance.trialsMode && KeyBinding.retryRun.isJustPressed()) {
-				var t:int = getTimer();
-				if (lastRetry == -1 || t - lastRetry >= 500) {
-					Global.playState.player.resetPlayer();
-					Global.base.hideCampaignTrialDone();
-					lastRetry = t;
-				}
-			}
-			
 			var xo:int = ((Bl.mouseX - this.x) / 16) >> 0;
 			var yo:int = ((Bl.mouseY - this.y) / 16) >> 0;
 			
