@@ -2012,81 +2012,109 @@ package items
 			// forgroundBricksBMD: 311
 			// specialBricksBMD: 797
 			
+			// Loop through all blocks that need numbers added
 			for (var a:int = 0; a <= 1000; a++)
 			{
-				effectMultiJumpsBMD.copyPixels(bmdBricks[ItemId.EFFECT_MULTIJUMP], bmdBricks[ItemId.EFFECT_MULTIJUMP].rect, new Point(16 * a, 0));
-				switchSwitchResetBMD.copyPixels(bmdBricks[ItemId.RESET_PURPLE], bmdBricks[ItemId.RESET_PURPLE].rect, new Point(16*a,0));
-				switchOrangeSwitchResetBMD.copyPixels(bmdBricks[ItemId.RESET_ORANGE], bmdBricks[ItemId.RESET_ORANGE].rect, new Point(16*a,0));
-				
-				if (a < 1000) {
-					coinDoorsBMD.copyPixels(bmdBricks[ItemId.COINDOOR],bmdBricks[ItemId.COINDOOR].rect, new Point(16*a,0));
-					coinGatesBMD.copyPixels(bmdBricks[ItemId.COINGATE],bmdBricks[ItemId.COINGATE].rect, new Point(16*a,0));
-					
-					blueCoinDoorsBMD.copyPixels(bmdBricks[ItemId.BLUECOINDOOR],bmdBricks[ItemId.BLUECOINDOOR].rect, new Point(16*a,0));
-					blueCoinGatesBMD.copyPixels(bmdBricks[ItemId.BLUECOINGATE],bmdBricks[ItemId.BLUECOINGATE].rect, new Point(16*a,0));
-					switchDoorsBMD.copyPixels(bmdBricks[ItemId.DOOR_PURPLE],bmdBricks[ItemId.DOOR_PURPLE].rect, new Point(16*a,0));
-					switchGatesBMD.copyPixels(bmdBricks[ItemId.GATE_PURPLE],bmdBricks[ItemId.GATE_PURPLE].rect, new Point(16*a,0));
-					switchOrangeDoorsBMD.copyPixels(bmdBricks[ItemId.DOOR_ORANGE],bmdBricks[ItemId.DOOR_ORANGE].rect, new Point(16*a,0));
-					switchOrangeGatesBMD.copyPixels(bmdBricks[ItemId.GATE_ORANGE],bmdBricks[ItemId.GATE_ORANGE].rect, new Point(16*a,0));
-					
-					switchSwitchUpBMD.copyPixels(bmdBricks[ItemId.SWITCH_PURPLE],bmdBricks[ItemId.SWITCH_PURPLE].rect, new Point(16*a,0));
-					switchSwitchDownBMD.copyPixels(specialBlocksBMD, new Rectangle(311*16,0,16,16), new Point(16*a,0));
-					
-					switchOrangeSwitchUpBMD.copyPixels(bmdBricks[ItemId.SWITCH_ORANGE],bmdBricks[ItemId.SWITCH_ORANGE].rect, new Point(16*a,0));
-					switchOrangeSwitchDownBMD.copyPixels(specialBlocksBMD, new Rectangle(423*16,0,16,16), new Point(16*a,0));
-					
-					deathDoorBMD.copyPixels(bmdBricks[ItemId.DEATH_DOOR],bmdBricks[ItemId.DEATH_DOOR].rect, new Point(16*a,0));
-					deathGateBMD.copyPixels(bmdBricks[ItemId.DEATH_GATE],bmdBricks[ItemId.DEATH_GATE].rect, new Point(16*a,0));
+				var destination:Point = new Point(a * 16, 0);
+
+				// These are handled separately to account for infinity
+				effectMultiJumpsBMD.copyPixels(bmdBricks[ItemId.EFFECT_MULTIJUMP], bmdBricks[ItemId.EFFECT_MULTIJUMP].rect, destination);
+				switchSwitchResetBMD.copyPixels(bmdBricks[ItemId.RESET_PURPLE], bmdBricks[ItemId.RESET_PURPLE].rect, destination);
+				switchOrangeSwitchResetBMD.copyPixels(bmdBricks[ItemId.RESET_ORANGE], bmdBricks[ItemId.RESET_ORANGE].rect, destination);
+
+				if (a < 1000)
+				{
+					// Coins
+					coinDoorsBMD.copyPixels(bmdBricks[ItemId.COINDOOR], bmdBricks[ItemId.COINDOOR].rect, destination);
+					coinGatesBMD.copyPixels(bmdBricks[ItemId.COINGATE], bmdBricks[ItemId.COINGATE].rect, destination);
+
+					// Blue Coins
+					blueCoinDoorsBMD.copyPixels(bmdBricks[ItemId.BLUECOINDOOR], bmdBricks[ItemId.BLUECOINDOOR].rect, destination);
+					blueCoinGatesBMD.copyPixels(bmdBricks[ItemId.BLUECOINGATE], bmdBricks[ItemId.BLUECOINGATE].rect, destination);
+
+					// Switches
+					switchDoorsBMD.copyPixels(bmdBricks[ItemId.DOOR_PURPLE], bmdBricks[ItemId.DOOR_PURPLE].rect, destination);
+					switchGatesBMD.copyPixels(bmdBricks[ItemId.GATE_PURPLE], bmdBricks[ItemId.GATE_PURPLE].rect, destination);
+					switchSwitchUpBMD.copyPixels(bmdBricks[ItemId.SWITCH_PURPLE], bmdBricks[ItemId.SWITCH_PURPLE].rect, destination);
+					switchSwitchDownBMD.copyPixels(specialBlocksBMD, new Rectangle(311 * 16, 0, 16, 16), destination);
+
+					// Orange Switches
+					switchOrangeDoorsBMD.copyPixels(bmdBricks[ItemId.DOOR_ORANGE], bmdBricks[ItemId.DOOR_ORANGE].rect, destination);
+					switchOrangeGatesBMD.copyPixels(bmdBricks[ItemId.GATE_ORANGE], bmdBricks[ItemId.GATE_ORANGE].rect, destination);
+					switchOrangeSwitchUpBMD.copyPixels(bmdBricks[ItemId.SWITCH_ORANGE], bmdBricks[ItemId.SWITCH_ORANGE].rect, destination);
+					switchOrangeSwitchDownBMD.copyPixels(specialBlocksBMD, new Rectangle(423 * 16, 0, 16, 16), destination);
+
+					// Death
+					deathDoorBMD.copyPixels(bmdBricks[ItemId.DEATH_DOOR], bmdBricks[ItemId.DEATH_DOOR].rect, destination);
+					deathGateBMD.copyPixels(bmdBricks[ItemId.DEATH_GATE], bmdBricks[ItemId.DEATH_GATE].rect, destination);
 				}
-				
-				var m:Matrix = new Matrix();
-				m.translate(a*16, 0);
-				var blockText:Bitmap = createBlockText(a);
-				
-				effectMultiJumpsBMD.draw(blockText, m);
-				switchSwitchResetBMD.draw(blockText, m);
-				switchOrangeSwitchResetBMD.draw(blockText, m);
-				
-				if (a < 1000) {
-					coinGatesBMD.draw(blockText, m);
-					blueCoinDoorsBMD.draw(blockText, m);
-					blueCoinGatesBMD.draw(blockText, m);
-					switchDoorsBMD.draw(blockText, m);
-					switchGatesBMD.draw(blockText, m);
-					switchSwitchUpBMD.draw(blockText, m);
-					switchSwitchDownBMD.draw(blockText, m);
-					switchOrangeDoorsBMD.draw(blockText, m);
-					switchOrangeGatesBMD.draw(blockText, m);
-					switchOrangeSwitchUpBMD.draw(blockText, m);
-					switchOrangeSwitchDownBMD.draw(blockText, m);
-					switchOrangeSwitchResetBMD.draw(blockText, m);
-					deathGateBMD.draw(blockText, m);
-					
-					blockText.filters = [];
-					var black:ColorTransform = new ColorTransform(0, 0, 0);
-					blockText.bitmapData.draw(blockText, null, black);
-					blockText.filters = [new GlowFilter(0xFFFFFF, 1, 1, 1, 2, 3)];
-					coinDoorsBMD.draw(blockText, m);
-					deathDoorBMD.draw(blockText, m);
-				}
+
+				var numberColumn:int = (a == 1000) ? 100 : a % 100;
+				var numberRow:int = (a == 1000) ? 0 : int(a / 100);
+
+				// Black Numbers
+				var blackRect:Rectangle = new Rectangle(numberColumn * 16, numberRow * 16, 16, 16);
+
+				// White Numbers
+				var whiteRect:Rectangle = new Rectangle(numberColumn * 16, (numberRow + 10) * 16, 16, 16);
+
+				// Coins
+				coinDoorsBMD.copyPixels(blockNumbersBMD, blackRect, destination, null, null, true);
+				coinGatesBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+
+				// Blue Coins
+				blueCoinDoorsBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+				blueCoinGatesBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+
+				// Switches
+				switchDoorsBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+				switchGatesBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+				switchSwitchUpBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+				switchSwitchDownBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+				switchSwitchResetBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+
+				// Death
+				deathDoorBMD.copyPixels(blockNumbersBMD, blackRect, destination, null, null, true);
+				deathGateBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+
+				// Orange Switches
+				switchOrangeDoorsBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+				switchOrangeGatesBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+				switchOrangeSwitchUpBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+				switchOrangeSwitchDownBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+				switchOrangeSwitchResetBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
+
+				// Multijump
+				effectMultiJumpsBMD.copyPixels(blockNumbersBMD, whiteRect, destination, null, null, true);
 			}
-			
-			sprCoinDoors = new BlockSprite(coinDoorsBMD, 0,0,16,16,coinDoorsBMD.width/16, true);
-			sprCoinGates = new BlockSprite(coinGatesBMD, 0,0,16,16,coinGatesBMD.width/16);
-			sprBlueCoinDoors = new BlockSprite(blueCoinDoorsBMD, 0,0,16,16,blueCoinDoorsBMD.width/16, true);
-			sprBlueCoinGates = new BlockSprite(blueCoinGatesBMD, 0,0,16,16,blueCoinGatesBMD.width/16);
-			sprPurpleDoors = new BlockSprite(switchDoorsBMD, 0,0,16,16,switchDoorsBMD.width/16, true);
-			sprPurpleGates = new BlockSprite(switchGatesBMD, 0,0,16,16,switchGatesBMD.width/16);
-			sprSwitchUP = new BlockSprite(switchSwitchUpBMD, 0,0,16,16,switchSwitchUpBMD.width/16, true); // up
-			sprSwitchDOWN = new BlockSprite(switchSwitchDownBMD, 0,0,16,16,switchSwitchDownBMD.width/16, true); // down
-			sprSwitchRESET = new BlockSprite(switchSwitchResetBMD, 0, 0, 16, 16, switchSwitchResetBMD.width/16, true); // reset
-			sprDeathDoor = new BlockSprite(deathDoorBMD, 0,0,16,16,deathDoorBMD.width/16, true);
-			sprDeathGate = new BlockSprite(deathGateBMD, 0,0,16,16,deathGateBMD.width/16);
-			sprOrangeDoors = new BlockSprite(switchOrangeDoorsBMD, 0,0,16,16,switchOrangeDoorsBMD.width/16, true);
-			sprOrangeGates = new BlockSprite(switchOrangeGatesBMD, 0,0,16,16,switchOrangeGatesBMD.width/16);
-			sprOrangeSwitchUP = new BlockSprite(switchOrangeSwitchUpBMD, 0,0,16,16,switchOrangeSwitchUpBMD.width/16, true); // up
-			sprOrangeSwitchDOWN = new BlockSprite(switchOrangeSwitchDownBMD, 0, 0, 16, 16, switchOrangeSwitchDownBMD.width/16, true); // down
-			sprOrangeSwitchRESET = new BlockSprite(switchOrangeSwitchResetBMD, 0, 0, 16, 16, switchOrangeSwitchResetBMD.width/16, true); // reset
+
+			// Coins
+			sprCoinDoors = new BlockSprite(coinDoorsBMD, 0, 0, 16, 16, coinDoorsBMD.width / 16, true);
+			sprCoinGates = new BlockSprite(coinGatesBMD, 0, 0, 16, 16, coinGatesBMD.width / 16);
+
+			// Blue Coins
+			sprBlueCoinDoors = new BlockSprite(blueCoinDoorsBMD, 0, 0, 16, 16, blueCoinDoorsBMD.width / 16, true);
+			sprBlueCoinGates = new BlockSprite(blueCoinGatesBMD, 0, 0, 16, 16, blueCoinGatesBMD.width / 16);
+
+			// Switches
+			sprPurpleDoors = new BlockSprite(switchDoorsBMD, 0, 0, 16, 16, switchDoorsBMD.width / 16, true);
+			sprPurpleGates = new BlockSprite(switchGatesBMD, 0, 0, 16, 16, switchGatesBMD.width / 16);
+			sprSwitchUP = new BlockSprite(switchSwitchUpBMD, 0, 0, 16, 16, switchSwitchUpBMD.width / 16, true);
+			sprSwitchDOWN = new BlockSprite(switchSwitchDownBMD, 0, 0, 16, 16, switchSwitchDownBMD.width / 16, true);
+			sprSwitchRESET = new BlockSprite(switchSwitchResetBMD, 0, 0, 16, 16, switchSwitchResetBMD.width / 16, true);
+
+			// Death
+			sprDeathDoor = new BlockSprite(deathDoorBMD, 0, 0, 16, 16, deathDoorBMD.width / 16, true);
+			sprDeathGate = new BlockSprite(deathGateBMD, 0, 0, 16, 16, deathGateBMD.width / 16);
+
+			// Orange Switches
+			sprOrangeDoors = new BlockSprite(switchOrangeDoorsBMD, 0, 0, 16, 16, switchOrangeDoorsBMD.width / 16, true);
+			sprOrangeGates = new BlockSprite(switchOrangeGatesBMD, 0, 0, 16, 16, switchOrangeGatesBMD.width / 16);
+			sprOrangeSwitchUP = new BlockSprite(switchOrangeSwitchUpBMD, 0, 0, 16, 16, switchOrangeSwitchUpBMD.width / 16, true);
+			sprOrangeSwitchDOWN = new BlockSprite(switchOrangeSwitchDownBMD, 0, 0, 16, 16, switchOrangeSwitchDownBMD.width / 16, true);
+			sprOrangeSwitchRESET = new BlockSprite(switchOrangeSwitchResetBMD, 0, 0, 16, 16, switchOrangeSwitchResetBMD.width / 16, true);
+
+			// Multijump
 			sprMultiJumps = new BlockSprite(effectMultiJumpsBMD, 0, 0, 16, 16, effectMultiJumpsBMD.width / 16, true);
 				
 			trace("Inited", brickPackages.length,"packages with", totalBricks , "bricks,", totalNpcs, "npcs,",totalSmilies, "smilies and", totalAuraShapes, "auras");
@@ -2097,33 +2125,20 @@ package items
 				if(bmdBricks[g] == null) bmdBricks[g] = bmdBricks[0];
 			}
 		}
-		
-		private static function createBlockText(i:int):Bitmap {
-			
-			var blockText:BitmapData = new BitmapData(16, 16, true, 0x0);
-			var offsetX:int = 1;
-			
-			//Use infinite symbol if i == 1000
-			if (i == 1000) {
-				blockText.copyPixels(blockNumbersBMD, new Rectangle(10*4, 0, 4, 5), new Point(11, 10));
-			}
-			else {			
-				do {
-					var currentNum:int = i % 10;
-					var width:int = currentNum == 1 ? 2 : 4;
-					
-					offsetX += width;
-					blockText.copyPixels(blockNumbersBMD, new Rectangle(currentNum * 4, 0, width, 5), new Point(16 - offsetX, 10));
-					offsetX += 1;
-					
-					i /= 10;
-				} while (i > 0);
+
+		// Generating these at runtime is insane, so we pull from a precompiled atlas now instead
+		private static function createBlockText(target:BitmapData, i:int, white:Boolean = false):void {
+
+			var column:int = i == 1000 ? 100 : i % 100;
+			var row:int = i == 1000 ? 0 : int(i / 100);
+
+			if (white) {
+				row += 10;
 			}
 
-			var bm:Bitmap = new Bitmap(blockText);
-			bm.filters = [new GlowFilter(0x000000, 1, 2, 2, 2, 3)];
-			
-			return bm;
+			var sourceRect:Rectangle = new Rectangle(column * 16, row * 16, 16, 16);
+
+			target.copyPixels(blockNumbersBMD, sourceRect, new Point(i * 16, 0), null, null, true);
 		}
 		
 		public static function getNpcByPayvaultId(payvaultid:String):ItemNpc {
