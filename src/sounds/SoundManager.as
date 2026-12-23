@@ -10,13 +10,7 @@ package sounds
 	{
 		// Misc
 		[Embed(source="/../media/sounds/coin.mp3")] private static var Coin:Class;
-		[Embed(source="/../media/sounds/banned.mp3")] private static var Banned:Class;
 		[Embed(source="/../media/sounds/easteregg_1.mp3")] private static var Over9000:Class;
-		[Embed(source="/../media/sounds/wootup.mp3")] private static var WootUp:Class;
-		[Embed(source="/../media/sounds/like.mp3")] private static var Like:Class;
-		[Embed(source="/../media/sounds/unlike.mp3")] private static var Unlike:Class;
-		[Embed(source="/../media/sounds/favorite.mp3")] private static var Favorite:Class;
-		[Embed(source="/../media/sounds/unfavorite.mp3")] private static var Unfavorite:Class;
 		[Embed(source="/../media/sounds/magic.mp3")] private static var Magic:Class;
 		private static var miscSounds:Object = {};
 		
@@ -197,13 +191,7 @@ package sounds
 		public static function init():void
 		{
 			miscSounds[SoundId.COIN] = new Coin();
-			miscSounds[SoundId.BANNED] = new Banned();
 			miscSounds[SoundId.OVER9000] = new Over9000();
-			miscSounds[SoundId.WOOT_UP] = new WootUp();
-			miscSounds[SoundId.LIKE] = new Like();
-			miscSounds[SoundId.UNLIKE] = new Unlike();
-			miscSounds[SoundId.FAVORITE] = new Favorite();
-			miscSounds[SoundId.UNFAVORITE] = new Unfavorite();
 			miscSounds[SoundId.MAGIC] = new Magic();
 			
 			pianoSounds.push(

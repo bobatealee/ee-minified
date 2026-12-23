@@ -40,16 +40,6 @@ package animations
 		
 		public static function init():void
 		{
-			favorite = new BitmapData(40,40,true,0x0);
-			favorite.copyPixels(ItemManager.sprFavoriteStar.bmd,new Rectangle(0,0,15,15),new Point(12,12));
-			favorite.applyFilter(favorite,favorite.rect,new Point(0,0),new GlowFilter(0xFFF2D6,.5,12,12,1,BitmapFilterQuality.LOW));
-			animFavorite = createScaledAnimation(favorite,5);
-			
-			like = new BitmapData(40,40,true,0x0);
-			like.copyPixels(ItemManager.sprLikeHeart.bmd, new Rectangle(0,0,15,15),new Point(12,12));
-			like.applyFilter(like,like.rect,new Point(0,0),new GlowFilter(0xFFF2D6,.5,12,12,1,BitmapFilterQuality.LOW));
-			animLike = createScaledAnimation(like,5);
-			
 			for (var i:int=0;i<ItemManager.allParticles.width/5;i++){
 				particleEffects[i] = new BitmapData(5,5,true,0x0);
 				particleEffects[i].copyPixels(ItemManager.allParticles,new Rectangle(5*i,0,5,5),new Point(0,0));

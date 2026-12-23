@@ -37,28 +37,10 @@ package items
 		
 		[Embed(source="/../media/auras_galaxy.png")] protected static var aurasGalaxyBM:Class;
 		public static var aurasGalaxyBMD:BitmapData = new aurasGalaxyBM().bitmapData;
-		
-		[Embed(source="/../media/shop.png")] private static var shopBM:Class;
-		public static var shopBMD:BitmapData = new shopBM().bitmapData;
-		
-		[Embed(source="/../media/shop_worlds.png")] private static var shopWorldsBM:Class;		
-		public static var shopWorldsBMD:BitmapData = new shopWorldsBM().bitmapData;
-		
-		[Embed(source="/../media/shop_auras.png")] private static var shopAurasBM:Class;
-		public static var shopAurasBMD:BitmapData = new shopAurasBM().bitmapData;
-		
-		[Embed(source="/../media/favorite.png")] protected static var favoriteBM:Class;
-		private static var favoriteBMD:BitmapData = new favoriteBM().bitmapData;
-		
-		[Embed(source="/../media/like.png")] protected static var likeBM:Class;
-		private static var likeBMD:BitmapData = new likeBM().bitmapData;
-		
+
 		[Embed(source="/../media/particles.png")] protected static var particlesBM:Class;
 		public static var allParticles:BitmapData = new particlesBM().bitmapData;
-		
-		[Embed(source="/../media/graphicsPreviewBG.png")] protected static var graphicsPreviewBM:Class;
-		public static var graphicsPreviewBG:BitmapData = new graphicsPreviewBM().bitmapData;
-		
+
 		// Blocks
 		
 		[Embed(source="/../media/blocks.png")] private static var blocksBM:Class;
@@ -163,8 +145,6 @@ package items
 		public static var sprWave:BlockSprite = new BlockSprite(specialBlocksBMD, 234,0,16,16,8)
 		public static var sprMud:BlockSprite = new BlockSprite(mudBlocksBMD, 0,0,16,16,mudBlocksBMD.width/16)
 		public static var sprMudBubble:BlockSprite = new BlockSprite(specialBlocksBMD, 244,0,16,16,19)
-		public static var sprFavoriteStar:BlockSprite = new BlockSprite(favoriteBMD, 0,0,16,16,favoriteBMD.width/16);
-		public static var sprLikeHeart:BlockSprite = new BlockSprite(likeBMD,0,0,16,16,likeBMD.width / 16);
 		public static var sprDiamond:BlockSprite = new BlockSprite(specialBlocksBMD, 284,0,16,16,14, true)
 		public static var sprCake:BlockSprite = new BlockSprite(specialBlocksBMD, 298,0,16,16,12, true)
 		public static var sprPianoBlink:BlockSprite = new BlockSprite(specialBlocksBMD, 148,0,16,16,6);

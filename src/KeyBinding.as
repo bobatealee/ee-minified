@@ -21,7 +21,7 @@ package {
 		public static var risky:KeyBinding =             _add(11, "World Interaction", new Key(89));                 // Y (reset block, world portal)
 		public static var decrement:KeyBinding =         _add(12, "Decrement Value", new Key(81), new Key(65));      // Q / A (switches, doors, etc.)
 		public static var increment:KeyBinding =         _add(13, "Increment Value", new Key(69));                   // E (switches, doors, etc.)
-		public static var retryRun:KeyBinding =          _add(26, "Retry Time Trial", new Key(82, true));            // Shift + R
+		//public static var retryRun:KeyBinding =          _add(26, "Retry Time Trial", new Key(82, true));            // Shift + R
 		public static var hideUsernames:KeyBinding =     _add(14, "Hide Usernames", new Key(85, true));              // Shift + U
 		public static var hideChatBubbles:KeyBinding =   _add(15, "Hide Chat Bubbles", new Key(73, true));           // Shift + I
 		public static var screenshot:KeyBinding =        _add(16, "Screenshot", new Key(66, true));                  // Shift + B

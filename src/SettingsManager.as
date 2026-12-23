@@ -28,7 +28,7 @@ package {
 		public var hideUsernames:Boolean = false;
 		public var hideBubbles:Boolean = false;
 		public var showPackageNames:Boolean = true;
-		public var visibleRows:int = 3;
+		public var visibleRows:int = 5;
 		public var collapsed:Boolean = false;
 		public var blockPicker:Boolean = false;
 		public var historyLimit:int = 25;

@@ -55,7 +55,6 @@
   <libraryPaths>
     <element path="swc\newui.swc" />
     <element path="swc\assets.swc" />
-    <element path="swc\preloader.swc" />
     <element path="swc\greensock.swc" />
   </libraryPaths>
   <!-- External Libraries -->
