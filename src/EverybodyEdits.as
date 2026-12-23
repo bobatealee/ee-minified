@@ -206,8 +206,8 @@
 				Bl.stage.scaleMode = StageScaleMode.SHOW_ALL;
 				Bl.stage.align = StageAlign.TOP;
 				Bl.stage.dispatchEvent(new Event(Event.RESIZE, false, false));
-				showInvisibleMask();
-			} 
+				//showInvisibleMask();
+			}
 		}
 		
 		public function updatePlayerProperties(callback:Function = null):void
